@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Maxim Kuznetsov",
+                "Email": "me@kaminari.pro"
+            }
+        ],
+        "Description": "Show currently playing song information and provide playback controls",
+        "BugReportUrl": "https://github.com/ccatterina/plasmusic-toolbar/issues",
+        "Website": "https://github.com/Intaria/desktop-music-widget",
+        "Icon": "view-media-track",
+        "Id": "intaria.desktop-music-widget",
+        "License": "GPL3",
+        "Name": "Music Widget",
+        "Version": "4.3.1",
+        "Category": "Multimedia"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0.4",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.multimediacontrols"
+    ]
+}
