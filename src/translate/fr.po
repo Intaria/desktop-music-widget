@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasmusic-toolbar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-09 13:21+0000\n"
+"POT-Creation-Date: 2026-12-18 16:21+0000\n"
 "PO-Revision-Date: 2026-02-23 00:22+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,306 +32,232 @@ msgstr "Vue panneau"
 msgid "Full View"
 msgstr "Vue complète"
 
-#: src/contents/ui/Full.qml:162
-#, kde-format
-msgctxt "@action:button"
-msgid "Choose player automatically"
-msgstr ""
-
-#: src/contents/ui/Full.qml:192
+#: src/contents/ui/Full.qml:126
 #, kde-format
 msgid "Bring player to the front"
 msgstr "Mettre le lecteur au premier plan"
 
-#: src/contents/ui/Full.qml:192 src/contents/ui/main.qml:31
+#: src/contents/ui/Full.qml:126 src/contents/ui/main.qml:31
 #, kde-format
 msgid "This player can't be raised"
 msgstr "Ce lecteur ne peut pas être mis au premier plan"
 
-#: src/contents/ui/config/Compact.qml:50 src/contents/ui/config/Full.qml:46
+#: src/contents/ui/Full.qml:185
+#, kde-format
+msgid "Click to copy the track info"
+msgstr ""
+
+#: src/contents/ui/components/TextCopyArea.qml:14
+#, kde-format
+msgid "Copied!"
+msgstr ""
+
+#: src/contents/ui/config/Compact.qml:43 src/contents/ui/config/Full.qml:36
 #, kde-format
 msgid "Layout"
 msgstr "Disposition"
 
-#: src/contents/ui/config/Compact.qml:54
-#, kde-format
-msgid "Fill available space in the panel"
-msgstr "Remplir l'espace disponible dans le panneau"
-
-#: src/contents/ui/config/Compact.qml:60
-#, kde-format
-msgid ""
-"The widget fills all available width in the horizontal panel (or height in "
-"the vertical panel);  the icon is aligned to the left (or top) and the "
-"playback controls are aligned to the right (or bottom); The song text can be "
-"positioned based on user preference."
-msgstr ""
-"Le widget remplit toute la largeur disponible dans le panneau horizontal (ou "
-"la hauteur dans le panneau vertical) ; l'icône est alignée à gauche (ou en "
-"haut) et les contrôles de lecture sont alignés à droite (ou en bas) ; le "
-"texte de la chanson peut être positionné selon les préférences."
-
-#: src/contents/ui/config/Compact.qml:71 src/contents/ui/config/Full.qml:65
+#: src/contents/ui/config/Compact.qml:52 src/contents/ui/config/Full.qml:50
 #, kde-format
 msgid "Song text alignment:"
 msgstr "Alignement du texte :"
 
-#: src/contents/ui/config/Compact.qml:72
+#: src/contents/ui/config/Compact.qml:53
 #, kde-format
 msgid "Left (Top for vertical panel)"
 msgstr "Gauche (Haut pour panneau vertical)"
 
-#: src/contents/ui/config/Compact.qml:83 src/contents/ui/config/Full.qml:78
+#: src/contents/ui/config/Compact.qml:64 src/contents/ui/config/Full.qml:62
 #, kde-format
 msgid "Center"
 msgstr "Centre"
 
-#: src/contents/ui/config/Compact.qml:94
+#: src/contents/ui/config/Compact.qml:75
 #, kde-format
 msgid "Right (Bottom for vertical panel)"
 msgstr "Droite (Bas pour panneau vertical)"
 
-#: src/contents/ui/config/Compact.qml:106
+#: src/contents/ui/config/Compact.qml:87
 #, kde-format
 msgid "Show icon:"
 msgstr "Afficher l'icône :"
 
-#: src/contents/ui/config/Compact.qml:111 src/contents/ui/config/Full.qml:103
+#: src/contents/ui/config/Compact.qml:92
 #, kde-format
 msgid "Show song text"
 msgstr "Afficher le texte de la chanson"
 
-#: src/contents/ui/config/Compact.qml:116
+#: src/contents/ui/config/Compact.qml:97
 #, kde-format
 msgid "Show skip backward control"
 msgstr "Afficher le contrôle de retour arrière"
 
-#: src/contents/ui/config/Compact.qml:121
+#: src/contents/ui/config/Compact.qml:102
 #, kde-format
 msgid "Show play/pause control"
 msgstr "Afficher le contrôle lecture/pause"
 
-#: src/contents/ui/config/Compact.qml:126
+#: src/contents/ui/config/Compact.qml:107
 #, kde-format
 msgid "Show skip forward control"
 msgstr "Afficher le contrôle d'avance rapide"
 
-#: src/contents/ui/config/Compact.qml:131
+#: src/contents/ui/config/Compact.qml:112
 #, kde-format
 msgid "Icon customization"
 msgstr "Personnalisation de l'icône"
 
-#: src/contents/ui/config/Compact.qml:136
+#: src/contents/ui/config/Compact.qml:117
 #, kde-format
 msgid "Icon:"
 msgstr "Icône :"
 
-#: src/contents/ui/config/Compact.qml:145
-#: src/contents/ui/config/Compact.qml:481
+#: src/contents/ui/config/Compact.qml:126
+#: src/contents/ui/config/Compact.qml:298
 #, kde-format
 msgid "Size:"
 msgstr "Taille :"
 
-#: src/contents/ui/config/Compact.qml:150
+#: src/contents/ui/config/Compact.qml:131
 #, kde-format
 msgid "Use album cover as icon"
 msgstr "Utiliser la pochette comme icône"
 
-#: src/contents/ui/config/Compact.qml:156
+#: src/contents/ui/config/Compact.qml:137
 #, kde-format
 msgid "Fallback to icon if cover is not available"
 msgstr "Revenir à l'icône si la pochette n'est pas disponible"
 
-#: src/contents/ui/config/Compact.qml:166 src/contents/ui/config/Full.qml:245
+#: src/contents/ui/config/Compact.qml:147 src/contents/ui/config/Full.qml:148
 #, kde-format
 msgid "Album cover radius:"
 msgstr "Arrondi de la pochette :"
 
-#: src/contents/ui/config/Compact.qml:171
+#: src/contents/ui/config/Compact.qml:152
 #, kde-format
 msgid "Song text customization"
 msgstr "Personnalisation du texte du titre"
 
-#: src/contents/ui/config/Compact.qml:182 src/contents/ui/config/Full.qml:261
+#: src/contents/ui/config/Compact.qml:159
 #, kde-format
-msgid "Song title position:"
-msgstr "Position du titre :"
-
-#: src/contents/ui/config/Compact.qml:183
-#: src/contents/ui/config/Compact.qml:230
-#: src/contents/ui/config/Compact.qml:275 src/contents/ui/config/Full.qml:262
-#: src/contents/ui/config/Full.qml:309 src/contents/ui/config/Full.qml:354
-#, kde-format
-msgid "Hidden"
-msgstr "Caché"
-
-#: src/contents/ui/config/Compact.qml:194
-#: src/contents/ui/config/Compact.qml:241
-#: src/contents/ui/config/Compact.qml:286 src/contents/ui/config/Full.qml:273
-#: src/contents/ui/config/Full.qml:320 src/contents/ui/config/Full.qml:365
-#, kde-format
-msgid "First line"
-msgstr "Première ligne"
-
-#: src/contents/ui/config/Compact.qml:205
-#: src/contents/ui/config/Compact.qml:252
-#: src/contents/ui/config/Compact.qml:297 src/contents/ui/config/Full.qml:284
-#: src/contents/ui/config/Full.qml:331 src/contents/ui/config/Full.qml:376
-#, kde-format
-msgid "Second line"
-msgstr "Deuxième ligne"
-
-#: src/contents/ui/config/Compact.qml:229 src/contents/ui/config/Full.qml:308
-#, kde-format
-msgid "Artists position:"
-msgstr "Position de l'artiste :"
-
-#: src/contents/ui/config/Compact.qml:274 src/contents/ui/config/Full.qml:353
-#, kde-format
-msgid "Album title position:"
-msgstr "Position du titre d'album :"
-
-#: src/contents/ui/config/Compact.qml:308 src/contents/ui/config/Full.qml:387
-#, kde-format
-msgid "Hide album name for singles:"
+msgid "Song text width:"
 msgstr ""
 
-#: src/contents/ui/config/Compact.qml:314 src/contents/ui/config/Full.qml:393
-#, kde-format
-msgid ""
-"If the album name and the track title match, the album name will be hidden."
-msgstr ""
-
-#: src/contents/ui/config/Compact.qml:327
-#, kde-format
-msgid "Use fixed width"
-msgstr "Utiliser une largeur fixe"
-
-#: src/contents/ui/config/Compact.qml:334
-#, kde-format
-msgid "fixed width:"
-msgstr "Largeur fixe :"
-
-#: src/contents/ui/config/Compact.qml:342
-#, kde-format
-msgid "max width:"
-msgstr "Largeur max :"
-
-#: src/contents/ui/config/Compact.qml:352
+#: src/contents/ui/config/Compact.qml:169
 #, kde-format
 msgid "Truncated text style:"
 msgstr "Style du texte tronqué :"
 
-#: src/contents/ui/config/Compact.qml:353
+#: src/contents/ui/config/Compact.qml:170
 #, kde-format
 msgid "Works only when the text is not scrolling and in the initial position"
 msgstr ""
 "Fonctionne uniquement lorsque le texte ne défile pas et est en position "
 "initiale"
 
-#: src/contents/ui/config/Compact.qml:362
+#: src/contents/ui/config/Compact.qml:179
 #, kde-format
 msgid "Elide"
 msgstr "Ellipse"
 
-#: src/contents/ui/config/Compact.qml:373
+#: src/contents/ui/config/Compact.qml:190
 #, kde-format
 msgid "Fade out"
 msgstr "Fondu"
 
-#: src/contents/ui/config/Compact.qml:384
+#: src/contents/ui/config/Compact.qml:201
 #, kde-format
 msgid "None"
 msgstr "Aucun"
 
-#: src/contents/ui/config/Compact.qml:396 src/contents/ui/config/Full.qml:400
+#: src/contents/ui/config/Compact.qml:213 src/contents/ui/config/Full.qml:303
 #, kde-format
 msgid "Text scrolling"
 msgstr "Défilement du texte"
 
-#: src/contents/ui/config/Compact.qml:401
+#: src/contents/ui/config/Compact.qml:218
 #, kde-format
 msgid "Enabled"
 msgstr "Activé"
 
-#: src/contents/ui/config/Compact.qml:410 src/contents/ui/config/Full.qml:409
+#: src/contents/ui/config/Compact.qml:227 src/contents/ui/config/Full.qml:312
 #, kde-format
 msgid "Speed:"
 msgstr "Vitesse :"
 
-#: src/contents/ui/config/Compact.qml:420
+#: src/contents/ui/config/Compact.qml:237
 #, kde-format
 msgid "When text overflows:"
 msgstr "Lorsque le texte déborde :"
 
-#: src/contents/ui/config/Compact.qml:422
+#: src/contents/ui/config/Compact.qml:239
 #, kde-format
 msgid "Always scroll"
 msgstr "Toujours défiler"
 
-#: src/contents/ui/config/Compact.qml:435
+#: src/contents/ui/config/Compact.qml:252
 #, kde-format
 msgid "Scroll only on mouse over"
 msgstr "Défiler uniquement au survol"
 
-#: src/contents/ui/config/Compact.qml:448
+#: src/contents/ui/config/Compact.qml:265
 #, kde-format
 msgid "Always scroll except on mouse over"
 msgstr "Toujours défiler sauf au survol"
 
-#: src/contents/ui/config/Compact.qml:461
+#: src/contents/ui/config/Compact.qml:278
 #, kde-format
 msgid "Pause scrolling while media is not playing"
 msgstr "Mettre le défilement en pause si le média n'est pas en lecture"
 
-#: src/contents/ui/config/Compact.qml:466
+#: src/contents/ui/config/Compact.qml:283
 #, kde-format
 msgid "Reset position when scrolling is paused"
 msgstr "Réinitialiser la position lorsque le défilement est en pause"
 
-#: src/contents/ui/config/Compact.qml:472
+#: src/contents/ui/config/Compact.qml:289
 #, kde-format
 msgid "Playback controls customization"
 msgstr "Personnalisation des contrôles de lecture"
 
-#: src/contents/ui/config/Compact.qml:485
+#: src/contents/ui/config/Compact.qml:302
 #, kde-format
 msgid "Space between controls"
 msgstr "Espace entre les contrôles"
 
-#: src/contents/ui/config/Compact.qml:490 src/contents/ui/config/Full.qml:414
+#: src/contents/ui/config/Compact.qml:307 src/contents/ui/config/Full.qml:317
 #, kde-format
 msgid "Background"
 msgstr "Fond"
 
-#: src/contents/ui/config/Compact.qml:495
+#: src/contents/ui/config/Compact.qml:312
 #, kde-format
 msgid "Media progress"
 msgstr "Progression du média"
 
-#: src/contents/ui/config/Compact.qml:499
+#: src/contents/ui/config/Compact.qml:316
 #, kde-format
 msgid "Colors from album cover"
 msgstr "Couleurs de la pochette"
 
-#: src/contents/ui/config/Compact.qml:507
+#: src/contents/ui/config/Compact.qml:324
 #, kde-format
 msgid "Use album cover as icon should be checked for background to work."
 msgstr ""
 "\"Utiliser la pochette comme icône\" doit être activé pour que le fond "
 "fonctionne."
 
-#: src/contents/ui/config/Compact.qml:518
+#: src/contents/ui/config/Compact.qml:335
 #, kde-format
 msgid "Background radius:"
 msgstr "Arrondi du fond :"
 
-#: src/contents/ui/config/Compact.qml:523 src/contents/ui/config/Full.qml:476
+#: src/contents/ui/config/Compact.qml:340 src/contents/ui/config/Full.qml:379
 #, kde-format
 msgid "Hover tooltip"
 msgstr ""
 
-#: src/contents/ui/config/Compact.qml:528
+#: src/contents/ui/config/Compact.qml:345
 #, kde-format
 msgid "Hide player control keybinds in tooltip"
 msgstr ""
@@ -348,158 +274,136 @@ msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
 msgstr "Effacer l'icône"
 
-#: src/contents/ui/config/Full.qml:51
+#: src/contents/ui/config/Full.qml:41
 #, kde-format
 msgid "Show album cover"
 msgstr "Afficher la pochette"
 
-#: src/contents/ui/config/Full.qml:56
-#, kde-format
-msgid "Show progress bar"
-msgstr "Afficher la barre de progression"
-
-#: src/contents/ui/config/Full.qml:66
+#: src/contents/ui/config/Full.qml:51
 #, kde-format
 msgid "Left"
 msgstr "Gauche"
 
-#: src/contents/ui/config/Full.qml:90
+#: src/contents/ui/config/Full.qml:73
 #, kde-format
 msgid "Right"
 msgstr "Droite"
 
-#: src/contents/ui/config/Full.qml:112
-#, kde-format
-msgid "Song text position:"
-msgstr "Position du texte :"
-
-#: src/contents/ui/config/Full.qml:113
-#, kde-format
-msgid "Above progress bar"
-msgstr "Au-dessus de la barre de progression"
-
-#: src/contents/ui/config/Full.qml:125
-#, kde-format
-msgid "Under progress bar"
-msgstr "Sous la barre de progression"
-
-#: src/contents/ui/config/Full.qml:138
-#, kde-format
-msgid "Show volume control"
-msgstr "Afficher le contrôle de volume"
-
-#: src/contents/ui/config/Full.qml:143
-#, kde-format
-msgid "Show shuffle control"
-msgstr "Afficher le contrôle de lecture aléatoire"
-
-#: src/contents/ui/config/Full.qml:148
-#, kde-format
-msgid "Show playback controls"
-msgstr "Afficher les contrôles de lecture"
-
-#: src/contents/ui/config/Full.qml:153
-#, kde-format
-msgid "Show loop control"
-msgstr "Afficher le contrôle de répétition"
-
-#: src/contents/ui/config/Full.qml:157
-#, kde-format
-msgid "Fill available space with playback controls"
-msgstr "Les contrôles de lecture remplissent l'espace disponible"
-
-#: src/contents/ui/config/Full.qml:163
-#, kde-format
-msgid ""
-"When enabled, playback controls are spread across the full width of the "
-"widget. When disabled, they are grouped together in the center."
-msgstr ""
-"Lorsqu'activé, les contrôles de lecture sont répartis sur toute la largeur "
-"du widget. Lorsque désactivé, ils sont regroupés au centre."
-
-#: src/contents/ui/config/Full.qml:170
+#: src/contents/ui/config/Full.qml:85
 #, kde-format
 msgid "Minimum resizable width:"
 msgstr "Largeur minimale redimensionnable :"
 
-#: src/contents/ui/config/Full.qml:178
+#: src/contents/ui/config/Full.qml:93
 #, kde-format
 msgid "Maximum resizable width:"
 msgstr "Largeur maximale redimensionnable :"
 
-#: src/contents/ui/config/Full.qml:185
-#, kde-format
-msgid "Show media player selector"
-msgstr ""
-
-#: src/contents/ui/config/Full.qml:191
-#, kde-format
-msgid ""
-"Disabled when a preferred player is selected under General > Playback "
-"Source. Only works when 'Choose automatically' is selected."
-msgstr ""
-
-#: src/contents/ui/config/Full.qml:198
+#: src/contents/ui/config/Full.qml:101
 #, kde-format
 msgid "Album cover"
 msgstr "Pochette d'album"
 
-#: src/contents/ui/config/Full.qml:202
+#: src/contents/ui/config/Full.qml:105
 #, kde-format
 msgid "Album placeholder:"
 msgstr "Image de remplacement :"
 
-#: src/contents/ui/config/Full.qml:205 src/contents/ui/config/General.qml:127
+#: src/contents/ui/config/Full.qml:108 src/contents/ui/config/General.qml:127
 #, kde-format
 msgid "Choose…"
 msgstr "Choisir…"
 
-#: src/contents/ui/config/Full.qml:213
+#: src/contents/ui/config/Full.qml:116
 #, kde-format
 msgid "Clear"
 msgstr "Effacer"
 
-#: src/contents/ui/config/Full.qml:234
+#: src/contents/ui/config/Full.qml:137
 #, fuzzy, kde-format
 msgid "Round album cover"
 msgstr "Pochette d'album arrondie"
 
-#: src/contents/ui/config/Full.qml:250
+#: src/contents/ui/config/Full.qml:153
 #, kde-format
 msgid "Song Text Customization"
 msgstr "Personnalisation du texte"
 
-#: src/contents/ui/config/Full.qml:423
+#: src/contents/ui/config/Full.qml:164
+#, kde-format
+msgid "Song title position:"
+msgstr "Position du titre :"
+
+#: src/contents/ui/config/Full.qml:165 src/contents/ui/config/Full.qml:212
+#: src/contents/ui/config/Full.qml:257
+#, kde-format
+msgid "Hidden"
+msgstr "Caché"
+
+#: src/contents/ui/config/Full.qml:176 src/contents/ui/config/Full.qml:223
+#: src/contents/ui/config/Full.qml:268
+#, kde-format
+msgid "First line"
+msgstr "Première ligne"
+
+#: src/contents/ui/config/Full.qml:187 src/contents/ui/config/Full.qml:234
+#: src/contents/ui/config/Full.qml:279
+#, kde-format
+msgid "Second line"
+msgstr "Deuxième ligne"
+
+#: src/contents/ui/config/Full.qml:211
+#, kde-format
+msgid "Artists position:"
+msgstr "Position de l'artiste :"
+
+#: src/contents/ui/config/Full.qml:256
+#, kde-format
+msgid "Album title position:"
+msgstr "Position du titre d'album :"
+
+#: src/contents/ui/config/Full.qml:290
+#, kde-format
+msgid "Hide album name for singles:"
+msgstr ""
+
+#: src/contents/ui/config/Full.qml:296
+#, kde-format
+msgid ""
+"If the album name and the track title match, the album name will be hidden."
+msgstr ""
+
+#: src/contents/ui/config/Full.qml:326
 #, kde-format
 msgid "Background (desktop widget only):"
 msgstr "Fond (widget bureau uniquement) :"
 
-#: src/contents/ui/config/Full.qml:425
+#: src/contents/ui/config/Full.qml:328
 #, kde-format
 msgid "Standard"
 msgstr "Standard"
 
-#: src/contents/ui/config/Full.qml:441
+#: src/contents/ui/config/Full.qml:344
 #, kde-format
 msgid "Transparent"
 msgstr "Transparent"
 
-#: src/contents/ui/config/Full.qml:452
+#: src/contents/ui/config/Full.qml:355
 #, kde-format
 msgid "Transparent (Shadow content)"
 msgstr "Transparent (contenu ombré)"
 
-#: src/contents/ui/config/Full.qml:469
+#: src/contents/ui/config/Full.qml:372
 #, kde-format
 msgid "Use album cover as background"
 msgstr "Utiliser la pochette comme fond"
 
-#: src/contents/ui/config/Full.qml:471
+#: src/contents/ui/config/Full.qml:374
 #, kde-format
 msgid "(Experimental feature)"
 msgstr "(Fonctionnalité expérimentale)"
 
-#: src/contents/ui/config/Full.qml:481
+#: src/contents/ui/config/Full.qml:384
 #, kde-format
 msgid "Hide album art tooltip"
 msgstr ""
@@ -640,3 +544,75 @@ msgstr "Défilement pour ajuster le volume"
 #, kde-format
 msgid "Ctrl+Click to bring player to the front"
 msgstr "Ctrl+Clic pour mettre le lecteur au premier plan"
+
+#, kde-format
+#~ msgid "Fill available space in the panel"
+#~ msgstr "Remplir l'espace disponible dans le panneau"
+
+#, kde-format
+#~ msgid ""
+#~ "The widget fills all available width in the horizontal panel (or height "
+#~ "in the vertical panel);  the icon is aligned to the left (or top) and the "
+#~ "playback controls are aligned to the right (or bottom); The song text can "
+#~ "be positioned based on user preference."
+#~ msgstr ""
+#~ "Le widget remplit toute la largeur disponible dans le panneau horizontal "
+#~ "(ou la hauteur dans le panneau vertical) ; l'icône est alignée à gauche "
+#~ "(ou en haut) et les contrôles de lecture sont alignés à droite (ou en "
+#~ "bas) ; le texte de la chanson peut être positionné selon les préférences."
+
+#, kde-format
+#~ msgid "Use fixed width"
+#~ msgstr "Utiliser une largeur fixe"
+
+#, kde-format
+#~ msgid "fixed width:"
+#~ msgstr "Largeur fixe :"
+
+#, kde-format
+#~ msgid "max width:"
+#~ msgstr "Largeur max :"
+
+#, kde-format
+#~ msgid "Show progress bar"
+#~ msgstr "Afficher la barre de progression"
+
+#, kde-format
+#~ msgid "Song text position:"
+#~ msgstr "Position du texte :"
+
+#, kde-format
+#~ msgid "Above progress bar"
+#~ msgstr "Au-dessus de la barre de progression"
+
+#, kde-format
+#~ msgid "Under progress bar"
+#~ msgstr "Sous la barre de progression"
+
+#, kde-format
+#~ msgid "Show volume control"
+#~ msgstr "Afficher le contrôle de volume"
+
+#, kde-format
+#~ msgid "Show shuffle control"
+#~ msgstr "Afficher le contrôle de lecture aléatoire"
+
+#, kde-format
+#~ msgid "Show playback controls"
+#~ msgstr "Afficher les contrôles de lecture"
+
+#, kde-format
+#~ msgid "Show loop control"
+#~ msgstr "Afficher le contrôle de répétition"
+
+#, kde-format
+#~ msgid "Fill available space with playback controls"
+#~ msgstr "Les contrôles de lecture remplissent l'espace disponible"
+
+#, kde-format
+#~ msgid ""
+#~ "When enabled, playback controls are spread across the full width of the "
+#~ "widget. When disabled, they are grouped together in the center."
+#~ msgstr ""
+#~ "Lorsqu'activé, les contrôles de lecture sont répartis sur toute la "
+#~ "largeur du widget. Lorsque désactivé, ils sont regroupés au centre."
