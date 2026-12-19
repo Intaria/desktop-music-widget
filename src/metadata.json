@@ -14,7 +14,7 @@
     "Id": "intaria.desktop-music-widget",
     "License": "GPL3",
     "Name": "Music Widget",
-    "Version": "4.3.1",
+    "Version": "5.0.2",
     "Category": "Multimedia"
   },
   "X-Plasma-API-Minimum-Version": "6.0.4",
