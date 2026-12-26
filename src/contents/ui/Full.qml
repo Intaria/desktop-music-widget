@@ -5,123 +5,64 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.mpris as Mpris
 import Qt5Compat.GraphicalEffects
 
+import Intaria.Design
 
-Item {
+Popup {
     id: root
 
     property string albumPlaceholder: plasmoid.configuration.albumPlaceholder
-    property bool albumCoverBackground: plasmoid.configuration.fullAlbumCoverAsBackground
     property bool thumbnailVisible: plasmoid.configuration.fullViewThumbnailVisible
-    property int songTextAlignment: plasmoid.configuration.fullViewSongTextAlignment
 
-    // The Full View max and min width is driven by config values. The window can be resized within these bounds; thumbnail and text adapt.
-    readonly property int configMinWidth: plasmoid.configuration.fullViewMinWidth
-    readonly property int maximumWidth: plasmoid.configuration.fullViewMaxWidth
-    property bool fullAlbumCoverRounded: plasmoid.configuration.fullAlbumCoverRounded
-    property int albumCoverRadius: plasmoid.configuration.fullAlbumCoverRadius
+    readonly property int coverSize: 96
 
-    readonly property int effectiveMinWidth: Math.min(configMinWidth, maximumWidth)
-
-    Layout.minimumWidth: effectiveMinWidth
+    // ширина из настроек — нижняя и верхняя граница; transport справа от обложки
+    // задаёт минимально вмещающую ширину сам
+    readonly property int maximumWidth: Math.max(plasmoid.configuration.fullViewMaxWidth, Layout.minimumWidth)
+    Layout.minimumWidth: Math.max(plasmoid.configuration.fullViewMinWidth, row.implicitWidth + padding * 2)
     Layout.maximumWidth: maximumWidth
-    Layout.preferredWidth: effectiveMinWidth
-    Layout.preferredHeight: column.implicitHeight
-    Layout.minimumHeight: column.implicitHeight
-    Layout.maximumHeight: column.implicitHeight
+    Layout.preferredWidth: Layout.minimumWidth
 
-    // Store the original theme colors (root keeps default Kirigami.Theme.inherit: true)
-    readonly property color _originalTextColor: Kirigami.Theme.textColor
-    readonly property color _originalHighlightColor: Kirigami.Theme.highlightColor
+    spacing: 12
 
-    Item {
-        visible: albumCoverBackground && thumbnailVisible
-        Layout.margins: 0
-        anchors.centerIn: parent
-        height: column.height
-        width: column.width
+    Slider {
+        Layout.fillWidth: true
+        from: 0
+        to: player.songLength
+        value: player.songPosition
+        enabled: player.canSeek && player.songLength > 0
+        onMoved: player.setPosition(value)
+    }
 
-        ImageWithPlaceholder {
-            id: albumArtFull
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            height: parent.height * 0.7
-            width: parent.width
-            fillMode: Image.PreserveAspectCrop
-            placeholderSource: albumPlaceholder
-            imageSource: player.artUrl
+    RowLayout {
+        id: row
+        spacing: 16
 
-            onStatusChanged: {
-                if (status === Image.Ready) {
-                    imageColors.update()
+        Item {
+            visible: root.thumbnailVisible
+            Layout.preferredWidth: root.coverSize
+            Layout.preferredHeight: root.coverSize
+            Layout.alignment: Qt.AlignVCenter
+
+            ImageWithPlaceholder {
+                id: albumArt
+                anchors.fill: parent
+                fillMode: Image.PreserveAspectFit
+                placeholderSource: root.albumPlaceholder
+                imageSource: player.artUrl
+                layer.enabled: true
+                layer.effect: OpacityMask {
+                    maskSource: Rectangle {
+                        width: albumArt.width
+                        height: albumArt.height
+                        radius: Design.radiusControl
+                    }
                 }
             }
 
-            Kirigami.ImageColors {
-                id: imageColors
-                source: albumArtFull
-                readonly property color bgColor: average
-                readonly property var bgColorBrightness: Kirigami.ColorUtils.brightnessForColor(bgColor)
-                readonly property color contrastColor: bgColorBrightness === Kirigami.ColorUtils.Dark ? "white" : "black"
-                readonly property color fgColor: Kirigami.ColorUtils.tintWithAlpha(bgColor, contrastColor, .6)
-                readonly property color hlColor: Kirigami.ColorUtils.tintWithAlpha(bgColor, contrastColor, .8)
-            }
-
-            layer.enabled: root.fullAlbumCoverRounded && root.albumCoverRadius > 0
-			layer.effect: OpacityMask {
-				maskSource: Item {
-					width: albumArtFull.width
-					height: albumArtFull.height
-					Rectangle {
-						anchors.fill: parent
-						radius: albumCoverRadius
-                        bottomRightRadius: 0
-                        bottomLeftRadius: 0
-					}
-				}
-			}
-        }
-
-        LinearGradient {
-            id: mask
-            anchors.fill: parent
-            gradient: Gradient {
-                GradientStop { position: 0; color: "transparent" }
-                GradientStop { position: 0.11; color: "transparent" }
-                GradientStop { position: 0.4; color: "transparent" }
-                GradientStop { position: 0.7; color: imageColors.bgColor }
-                GradientStop { position: 1; color: imageColors.bgColor }
-            }
-        }
-    }
-
-
-    ColumnLayout {
-        id: column
-
-        spacing: 0
-        anchors.fill: parent
-
-        // Override theme ONLY for this layout and its children
-        Kirigami.Theme.inherit: false
-        Kirigami.Theme.textColor: albumCoverBackground ? imageColors.fgColor : root._originalTextColor
-        Kirigami.Theme.highlightColor: albumCoverBackground ? imageColors.hlColor : root._originalHighlightColor
-
-        Rectangle {
-            id: thumbnailContainer
-            visible: thumbnailVisible
-            Layout.fillWidth: true
-            Layout.margins: 10
-            // Use the actual image aspect ratio, fallback to square if not loaded yet
-            readonly property real imageRatio: albumArtNormal.implicitWidth > 0 && albumArtNormal.implicitHeight > 0
-                ? albumArtNormal.implicitWidth / albumArtNormal.implicitHeight
-                : 1.0
-            Layout.preferredHeight: thumbnailVisible ? width / imageRatio : 0
-            color: 'transparent'
-
             PlasmaComponents3.ToolTip {
-                id: raisePlayerTooltip
                 anchors.centerIn: parent
                 text: player.canRaise ? i18n("Bring player to the front") : i18n("This player can't be raised")
                 visible: !plasmoid.configuration.hideCanBeRaisedTooltip && coverMouseArea.containsMouse
@@ -131,42 +72,18 @@ Item {
                 id: coverMouseArea
                 anchors.fill: parent
                 cursorShape: player.canRaise ? Qt.PointingHandCursor : Qt.ArrowCursor
-                onClicked: {
-                    if (player.canRaise) player.raise()
-                }
                 hoverEnabled: true
-            }
-
-            ImageWithPlaceholder {
-                visible: !albumCoverBackground
-                id: albumArtNormal
-                anchors.fill: parent
-                fillMode: Image.PreserveAspectFit
-
-                placeholderSource: albumPlaceholder
-                imageSource: player.artUrl
-
-                layer.enabled: root.fullAlbumCoverRounded && root.albumCoverRadius > 0
-                layer.effect: OpacityMask {
-					maskSource: Item {
-						width: albumArtNormal.width
-						height: albumArtNormal.height
-						Rectangle {
-							anchors.fill: parent
-							radius: albumCoverRadius
-						}
-					}
-				}
+                onClicked: {
+                    if (player.canRaise)
+                        player.raise();
+                }
             }
         }
 
         SongAndArtistText {
             Layout.fillWidth: true
-            Layout.leftMargin: 10
-            Layout.rightMargin: 10
-            Layout.topMargin: 5
-            Layout.bottomMargin: 10
-            textAlignment: songTextAlignment
+            Layout.alignment: Qt.AlignVCenter
+            textAlignment: Qt.AlignLeft
             scrollingSpeed: plasmoid.configuration.fullViewTextScrollingSpeed
             title: player.title
             artists: player.artists
@@ -178,12 +95,72 @@ Item {
             hideAlbumForSingles: plasmoid.configuration.fullHideAlbumForSingles
             scrollingEnabled: widget.expanded
 
-            // Copy Track Info
             TextCopyArea {
                 anchors.fill: parent
                 text: player.title + " | " + player.artists
                 helpText: i18n("Click to copy the track info")
             }
+        }
+
+        RowLayout {
+            spacing: 4
+            Layout.alignment: Qt.AlignVCenter
+
+            IconButton {
+                visible: player.canGoPrevious
+                source: "media-skip-backward"
+                onClicked: player.previous()
+            }
+
+            // play — единственный акцентный элемент: активное действие
+            Item {
+                implicitWidth: 40
+                implicitHeight: 40
+
+                readonly property bool hovered: playArea.containsMouse
+                readonly property bool down: playArea.pressed
+                readonly property bool enabledPlay: player.playbackStatus === Mpris.PlaybackStatus.Playing ? player.canPause : player.canPlay
+
+                enabled: enabledPlay
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: Kirigami.Theme.highlightColor
+                    opacity: parent.enabled ? 1 : Design.disabledAlpha
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: Kirigami.Theme.textColor
+                    opacity: parent.down ? Design.pressedAlpha : parent.hovered ? Design.hoverAlpha : 0
+                }
+
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: Design.iconMedium
+                    height: width
+                    source: player.playbackStatus === Mpris.PlaybackStatus.Playing ? "media-playback-pause" : "media-playback-start"
+                    isMask: true
+                    color: Design.badgeText
+                }
+
+                MouseArea {
+                    id: playArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: player.playPause()
+                }
+            }
+
+            IconButton {
+                visible: player.canGoNext
+                source: "media-skip-forward"
+                onClicked: player.next()
+            }
+
         }
     }
 }

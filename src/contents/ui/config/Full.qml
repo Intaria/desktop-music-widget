@@ -18,14 +18,10 @@ KCM.SimpleKCM {
     property alias cfg_fullArtistsPosition: fullArtistsPosition.value
     property alias cfg_fullTitlePosition: fullTitlePosition.value
     property alias cfg_fullAlbumPosition: fullAlbumPosition.value
-    property alias cfg_fullAlbumCoverAsBackground: fullAlbumCoverAsBackground.checked
     property alias cfg_fullHideAlbumForSingles: fullHideAlbumForSingles.checked
     property alias cfg_fullViewThumbnailVisible: fullViewThumbnailVisible.checked
-    property alias cfg_fullViewSongTextAlignment: fullViewSongTextAlignment.value
     property alias cfg_fullViewMinWidth: fullViewMinWidth.value
     property alias cfg_fullViewMaxWidth: fullViewMaxWidth.value
-    property alias cfg_fullAlbumCoverRounded: fullAlbumCoverRounded.checked
-    property alias cfg_fullAlbumCoverRadius: fullAlbumCoverRadius.value
     property alias cfg_hideCanBeRaisedTooltip: hideCanBeRaisedTooltip.checked
 
     Kirigami.FormLayout {
@@ -39,45 +35,6 @@ KCM.SimpleKCM {
         CheckBox {
             id: fullViewThumbnailVisible
             Kirigami.FormData.label: i18n("Show album cover")
-        }
-
-        ButtonGroup {
-            id: fullViewSongTextAlignment
-            property int value: Qt.AlignHCenter
-        }
-
-        RadioButton {
-            Kirigami.FormData.label: i18n("Song text alignment:")
-            text: i18n("Left")
-            checked: fullViewSongTextAlignment.value == Qt.AlignLeft
-            onCheckedChanged: () => {
-                if (checked) {
-                    fullViewSongTextAlignment.value = Qt.AlignLeft
-                }
-            }
-            ButtonGroup.group: fullViewSongTextAlignment
-        }
-
-        RadioButton {
-            text: i18n("Center")
-            checked: fullViewSongTextAlignment.value == Qt.AlignHCenter
-            onCheckedChanged: () => {
-                if (checked) {
-                    fullViewSongTextAlignment.value = Qt.AlignHCenter
-                }
-            }
-            ButtonGroup.group: fullViewSongTextAlignment
-        }
-
-        RadioButton {
-            text: i18n("Right")
-            checked: fullViewSongTextAlignment.value == Qt.AlignRight
-            onCheckedChanged: () => {
-                if (checked) {
-                    fullViewSongTextAlignment.value = Qt.AlignRight
-                }
-            }
-            ButtonGroup.group: fullViewSongTextAlignment
         }
 
         SpinBox {
@@ -131,21 +88,6 @@ KCM.SimpleKCM {
                 Layout.alignment: Qt.AlignHCenter
                 source: albumPlaceholderDialog.value
             }
-        }
-
-        CheckBox {
-            Kirigami.FormData.label: i18n("Round album cover")
-            id: fullAlbumCoverRounded
-        }
-
-        Slider {
-            Layout.preferredWidth: 10 * Kirigami.Units.gridUnit
-            enabled: fullAlbumCoverRounded.checked
-            id: fullAlbumCoverRadius
-            from: 2
-            to: 26
-            stepSize: 2
-            Kirigami.FormData.label: i18n("Album cover radius:")
         }
 
         Kirigami.Separator {
@@ -366,12 +308,6 @@ KCM.SimpleKCM {
                     "The applet won't have a background but a drop shadow of its content done via a shader. The text color will also invert."
                 )
             }
-        }
-
-        CheckBox {
-            Kirigami.FormData.label: i18n("Use album cover as background")
-            id: fullAlbumCoverAsBackground
-            text: i18n("(Experimental feature)")
         }
 
         Kirigami.Separator {

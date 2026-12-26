@@ -102,14 +102,8 @@
         <entry name="fullHideAlbumForSingles" type="Bool">
             <default>false</default>
         </entry>
-        <entry name="fullAlbumCoverAsBackground" type="Bool">
-            <default>false</default>
-        </entry>
         <entry name="fullViewThumbnailVisible" type="Bool">
             <default>true</default>
-        </entry>
-        <entry name="fullViewSongTextAlignment" type="Int">
-            <default>4</default>
         </entry>
         <entry name="fullViewMinWidth" type="Int">
             <default>100</default>
@@ -117,12 +111,6 @@
         <entry name="fullViewMaxWidth" type="Int">
             <default>300</default>
         </entry>
-		<entry name="fullAlbumCoverRounded" type="Bool">
-			<default>true</default>
-		</entry>
-		<entry name="fullAlbumCoverRadius" type="Int">
-			<default>6</default>
-		</entry>
         <entry name="noMediaText" type="String">
             <default>No media found</default>
         </entry>

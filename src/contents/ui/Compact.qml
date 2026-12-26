@@ -1,10 +1,10 @@
+import Intaria.Design
 import "./components"
 import QtQuick
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.mpris as Mpris
 
@@ -185,45 +185,42 @@ Item {
 
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 visible: plasmoid.configuration.skipBackwardControlInPanel
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
+                Layout.alignment: Qt.AlignVCenter
                 enabled: player.canGoPrevious
-                icon.name: "media-skip-backward"
-                icon.color: foregroundColor
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
+                source: "media-skip-backward"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
                 onClicked: {
                     compact.volumeExpanded = false;
                     player.previous();
                 }
             }
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 visible: plasmoid.configuration.playPauseControlInPanel
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
+                Layout.alignment: Qt.AlignVCenter
                 enabled: player.playbackStatus === Mpris.PlaybackStatus.Playing ? player.canPause : player.canPlay
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
-                icon.name: player.playbackStatus === Mpris.PlaybackStatus.Playing ? "media-playback-pause" : "media-playback-start"
-                icon.color: foregroundColor
+                source: player.playbackStatus === Mpris.PlaybackStatus.Playing ? "media-playback-pause" : "media-playback-start"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
                 onClicked: {
                     compact.volumeExpanded = false;
                     player.playPause();
                 }
             }
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 visible: plasmoid.configuration.skipForwardControlInPanel
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
+                Layout.alignment: Qt.AlignVCenter
                 enabled: player.canGoNext
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
-                icon.name: "media-skip-forward"
-                icon.color: foregroundColor
+                source: "media-skip-forward"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
                 onClicked: {
                     compact.volumeExpanded = false;
                     player.next();
@@ -273,17 +270,22 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Kirigami.Theme.disabledTextColor
+                    radius: height / 2
+                    color: Design.disabledOverlay
                 }
 
                 Rectangle {
                     width: parent.width * compact.songProgress
                     height: parent.height
+                    radius: height / 2
                     color: Kirigami.Theme.highlightColor
                 }
 
+                // полоса 3px, зона клика — на 3px выше и ниже
                 MouseArea {
                     anchors.fill: parent
+                    anchors.topMargin: -3
+                    anchors.bottomMargin: -3
                     cursorShape: Qt.PointingHandCursor
                     onClicked: (mouse) => {
                         compact.volumeExpanded = false;
@@ -304,17 +306,14 @@ Item {
 
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 enabled: player.canChangeLoopStatus
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
-                icon.source: Qt.resolvedUrl(player.loopStatus === Mpris.LoopStatus.Track
-                    ? "assets/media-playlist-repeat-song.svg" : "assets/media-playlist-repeat.svg")
-                icon.color: foregroundColor
-                opacity: player.loopStatus !== Mpris.LoopStatus.None ? 1.0 : 0.45
-                onClicked: () => {
+                Layout.alignment: Qt.AlignVCenter
+                source: Design.iconsDir + (player.loopStatus === Mpris.LoopStatus.Track ? "repeat-one.svg" : "repeat.svg")
+                active: player.loopStatus !== Mpris.LoopStatus.None
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
+                onClicked: {
                     compact.volumeExpanded = false;
                     let status = Mpris.LoopStatus.None;
                     if (player.loopStatus == Mpris.LoopStatus.None)
@@ -325,29 +324,26 @@ Item {
                 }
             }
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 enabled: player.canChangeShuffle
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
-                icon.source: Qt.resolvedUrl("assets/media-playlist-shuffle.svg")
-                icon.color: foregroundColor
-                opacity: player.shuffle === Mpris.ShuffleStatus.On ? 1.0 : 0.45
+                Layout.alignment: Qt.AlignVCenter
+                source: Design.iconsDir + "shuffle.svg"
+                active: player.shuffle === Mpris.ShuffleStatus.On
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
                 onClicked: {
                     compact.volumeExpanded = false;
                     player.setShuffle(player.shuffle === Mpris.ShuffleStatus.Off ? Mpris.ShuffleStatus.On : Mpris.ShuffleStatus.Off);
                 }
             }
 
-            PlasmaComponents3.ToolButton {
+            IconButton {
                 id: volumeButton
-                Layout.alignment : Qt.AlignVCenter | Qt.AlignHCenter
-
-                implicitWidth: compact.controlsSize
-                implicitHeight: compact.controlsSize
-                icon.name: "audio-volume-high"
-                icon.color: compact.volumeLevel > 0 ? foregroundColor : Kirigami.Theme.disabledTextColor
+                Layout.alignment: Qt.AlignVCenter
+                source: compact.volumeLevel > 0 ? "audio-volume-high" : "audio-volume-muted"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
                 onClicked: compact.volumeExpanded = !compact.volumeExpanded
             }
         }
@@ -370,30 +366,24 @@ Item {
 
         Item {
             id: volumePopup
-            width: volumeSlider.implicitWidth + Kirigami.Units.smallSpacing
+            width: volumeSlider.implicitWidth + Kirigami.Units.smallSpacing * 2
             height: compact.controlsSize * 3
 
+// компактный попап: поля smallSpacing, поверхность из Design
             Rectangle {
                 anchors.fill: parent
-                radius: compact.panelBackgroundRadius
-                color: Kirigami.Theme.backgroundColor
-                opacity: 0.9
+                radius: Design.radiusWindow
+                color: Design.surfacePopup
             }
-
-            PlasmaComponents3.Slider {
+            Slider {
                 id: volumeSlider
                 anchors.fill: parent
-                anchors.margins: Kirigami.Units.smallSpacing / 2
+                anchors.margins: Kirigami.Units.smallSpacing
                 orientation: Qt.Vertical
                 from: 0
                 to: 1
                 value: compact.volumeLevel
                 onMoved: compact.volumeAt(value)
-                onPressedChanged: {
-                    if (!pressed) {
-                        compact.volumeAt(value)
-                    }
-                }
             }
         }
     }
