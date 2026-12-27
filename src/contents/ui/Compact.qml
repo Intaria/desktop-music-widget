@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.mpris as Mpris
 
@@ -29,8 +30,6 @@ Item {
     readonly property int controlsSpacing: spaceBetweenControlsInPanel ? Kirigami.Units.smallSpacing : 0
 
     readonly property real songProgress: player.songLength > 0 ? Math.max(0, Math.min(1, player.songPosition / player.songLength)) : 0
-    readonly property real volumeLevel: Math.max(0, Math.min(1, player.volume))
-    property bool volumeExpanded: false
 
     readonly property bool colorsFromAlbumCover: plasmoid.configuration.colorsFromAlbumCover
     readonly property int panelBackgroundRadius: plasmoid.configuration.panelBackgroundRadius
@@ -60,13 +59,6 @@ Item {
             return;
         }
         player.setPosition(Math.max(0, Math.min(1, ratio)) * player.songLength);
-    }
-
-    function volumeAt(ratio) {
-        if (!Number.isFinite(ratio)) {
-            return;
-        }
-        player.setVolume(Math.max(0, Math.min(1, ratio)));
     }
 
     Timer {
@@ -104,10 +96,12 @@ Item {
         }
     }
 
+    // клик по названию и свободному месту открывает развёрнутый вид
     MouseAreaWithWheelHandler {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.BackButton | Qt.ForwardButton
         propagateComposedEvents: true
+        cursorShape: Qt.PointingHandCursor
 
         onClicked: (mouse) => {
             switch (mouse.button) {
@@ -125,9 +119,7 @@ Item {
                 }
                 break
             default:
-                if (compact.volumeExpanded) {
-                    compact.volumeExpanded = false;
-                } else if (mouse.modifiers & Qt.ControlModifier) {
+                if (mouse.modifiers & Qt.ControlModifier) {
                     if (player.canRaise) player.raise()
                 } else {
                     widget.expanded = !widget.expanded;
@@ -177,61 +169,10 @@ Item {
             }
         }
 
-        GridLayout {
-            columns: horizontal ? visibleChildren.length : 1
-            rows: horizontal ? 1 : visibleChildren.length
-            columnSpacing: compact.controlsSpacing
-            rowSpacing: compact.controlsSpacing
-
-            Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-
-            IconButton {
-                visible: plasmoid.configuration.skipBackwardControlInPanel
-                Layout.alignment: Qt.AlignVCenter
-                enabled: player.canGoPrevious
-                source: "media-skip-backward"
-                color: compact.foregroundColor
-                size: compact.controlsSize
-                iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: {
-                    compact.volumeExpanded = false;
-                    player.previous();
-                }
-            }
-
-            IconButton {
-                visible: plasmoid.configuration.playPauseControlInPanel
-                Layout.alignment: Qt.AlignVCenter
-                enabled: player.playbackStatus === Mpris.PlaybackStatus.Playing ? player.canPause : player.canPlay
-                source: player.playbackStatus === Mpris.PlaybackStatus.Playing ? "media-playback-pause" : "media-playback-start"
-                color: compact.foregroundColor
-                size: compact.controlsSize
-                iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: {
-                    compact.volumeExpanded = false;
-                    player.playPause();
-                }
-            }
-
-            IconButton {
-                visible: plasmoid.configuration.skipForwardControlInPanel
-                Layout.alignment: Qt.AlignVCenter
-                enabled: player.canGoNext
-                source: "media-skip-forward"
-                color: compact.foregroundColor
-                size: compact.controlsSize
-                iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: {
-                    compact.volumeExpanded = false;
-                    player.next();
-                }
-            }
-        }
-
         ColumnLayout {
             id: songBlock
             visible: plasmoid.configuration.songTextInPanel
-            spacing: 6
+            spacing: 4
 
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
             Layout.preferredWidth: horizontal ? plasmoid.configuration.maxSongWidthInPanel : -1
@@ -252,47 +193,45 @@ Item {
                 forcePauseScrolling: plasmoid.configuration.pauseTextScrollingWhileMediaIsNotPlaying
                     && player.playbackStatus !== Mpris.PlaybackStatus.Playing
                 truncateStyle: plasmoid.configuration.compactTruncatedTextStyle
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        compact.volumeExpanded = false;
-                        widget.expanded = !widget.expanded;
-                    }
-                }
             }
 
+            // Зона клика — сам элемент высотой 9px, полоска 3px в его центре:
+            // элемент, обрабатывающий указатель за пределами родителя, заставляет
+            // Qt считать родителя обрезающим ввод — курсор и клики в этой зоне
+            // не работают.
             Item {
                 id: progressTrack
                 Layout.fillWidth: true
-                Layout.preferredHeight: 3
+                Layout.preferredHeight: 9
 
-                Rectangle {
-                    anchors.fill: parent
-                    radius: height / 2
-                    color: Design.disabledOverlay
-                }
+                Item {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width
+                    height: 3
 
-                Rectangle {
-                    width: parent.width * compact.songProgress
-                    height: parent.height
-                    radius: height / 2
-                    color: Kirigami.Theme.highlightColor
-                }
-
-                // полоса 3px, зона клика — на 3px выше и ниже
-                MouseArea {
-                    anchors.fill: parent
-                    anchors.topMargin: -3
-                    anchors.bottomMargin: -3
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: (mouse) => {
-                        compact.volumeExpanded = false;
-                        compact.seekAt(mouse.x / progressTrack.width);
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: height / 2
+                        color: Design.disabledOverlay
                     }
+
+                    Rectangle {
+                        width: parent.width * compact.songProgress
+                        height: parent.height
+                        radius: height / 2
+                        color: Kirigami.Theme.highlightColor
+                    }
+                }
+
+                MouseArea {
+                    id: progressArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: (mouse) => compact.seekAt(mouse.x / progressTrack.width)
                     onPositionChanged: (mouse) => {
-                        if (pressed) compact.seekAt(mouse.x / progressTrack.width)
+                        if (pressed)
+                            compact.seekAt(mouse.x / progressTrack.width);
                     }
                 }
             }
@@ -307,84 +246,38 @@ Item {
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
             IconButton {
-                enabled: player.canChangeLoopStatus
+                visible: plasmoid.configuration.skipBackwardControlInPanel
                 Layout.alignment: Qt.AlignVCenter
-                source: Design.iconsDir + (player.loopStatus === Mpris.LoopStatus.Track ? "repeat-one.svg" : "repeat.svg")
-                active: player.loopStatus !== Mpris.LoopStatus.None
-                size: compact.controlsSize
-                iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: {
-                    compact.volumeExpanded = false;
-                    let status = Mpris.LoopStatus.None;
-                    if (player.loopStatus == Mpris.LoopStatus.None)
-                        status = Mpris.LoopStatus.Track;
-                    else if (player.loopStatus === Mpris.LoopStatus.Track)
-                        status = Mpris.LoopStatus.Playlist;
-                    player.setLoopStatus(status);
-                }
-            }
-
-            IconButton {
-                enabled: player.canChangeShuffle
-                Layout.alignment: Qt.AlignVCenter
-                source: Design.iconsDir + "shuffle.svg"
-                active: player.shuffle === Mpris.ShuffleStatus.On
-                size: compact.controlsSize
-                iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: {
-                    compact.volumeExpanded = false;
-                    player.setShuffle(player.shuffle === Mpris.ShuffleStatus.Off ? Mpris.ShuffleStatus.On : Mpris.ShuffleStatus.Off);
-                }
-            }
-
-            IconButton {
-                id: volumeButton
-                Layout.alignment: Qt.AlignVCenter
-                source: compact.volumeLevel > 0 ? "audio-volume-high" : "audio-volume-muted"
+                enabled: player.canGoPrevious
+                source: "media-skip-backward"
                 color: compact.foregroundColor
                 size: compact.controlsSize
                 iconSize: Math.round(compact.controlsSize * 0.7)
-                onClicked: compact.volumeExpanded = !compact.volumeExpanded
+                onClicked: player.previous()
+            }
+
+            IconButton {
+                visible: plasmoid.configuration.playPauseControlInPanel
+                Layout.alignment: Qt.AlignVCenter
+                enabled: player.playbackStatus === Mpris.PlaybackStatus.Playing ? player.canPause : player.canPlay
+                source: player.playbackStatus === Mpris.PlaybackStatus.Playing ? "media-playback-pause" : "media-playback-start"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
+                onClicked: player.playPause()
+            }
+
+            IconButton {
+                visible: plasmoid.configuration.skipForwardControlInPanel
+                Layout.alignment: Qt.AlignVCenter
+                enabled: player.canGoNext
+                source: "media-skip-forward"
+                color: compact.foregroundColor
+                size: compact.controlsSize
+                iconSize: Math.round(compact.controlsSize * 0.7)
+                onClicked: player.next()
             }
         }
-    }
 
-    PlasmaCore.Dialog {
-        id: volumeDialog
-        visible: compact.volumeExpanded
-        location: widget.location
-        type: PlasmaCore.Dialog.AppletPopup
-        backgroundHints: PlasmaCore.Dialog.NoBackground
-        hideOnWindowDeactivate: true
-        visualParent: volumeButton
-
-        onVisibleChanged: {
-            if (!visible) {
-                compact.volumeExpanded = false;
-            }
-        }
-
-        Item {
-            id: volumePopup
-            width: volumeSlider.implicitWidth + Kirigami.Units.smallSpacing * 2
-            height: compact.controlsSize * 3
-
-// компактный попап: поля smallSpacing, поверхность из Design
-            Rectangle {
-                anchors.fill: parent
-                radius: Design.radiusWindow
-                color: Design.surfacePopup
-            }
-            Slider {
-                id: volumeSlider
-                anchors.fill: parent
-                anchors.margins: Kirigami.Units.smallSpacing
-                orientation: Qt.Vertical
-                from: 0
-                to: 1
-                value: compact.volumeLevel
-                onMoved: compact.volumeAt(value)
-            }
-        }
     }
 }

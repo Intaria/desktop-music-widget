@@ -20,7 +20,8 @@ PlasMusic Toolbar is a KDE Plasma widget that shows the current playback informa
 
 - **🎵 Now Playing** — Title, artist and album art shown right in the KDE panel.
 - **⏯️ Playback Controls** — Play, pause, skip and go back without leaving the panel.
-- **📸 Full View** — Popup with album art, full playback controls (shuffle, repeat included), volume and seek bar.
+- **⏯️ Panel** — Title with a clickable seek bar and the transport (prev · play · next, play is the accent button) on the right; shuffle, repeat and volume live in the expanded view.
+- **📋 Expanded view** — Cover, title, artist and a row of repeat · shuffle · volume; opens by clicking the title or free space.
 - **🔀 Preferred Source** — Choose which media player the widget should follow.
 - **🖥️ Flexible Layout** — Works in horizontal and vertical panels, and as a desktop widget.
 - **🎨 Deep Customization** — Icon, album cover, fonts, panel visibility of icon/text/controls, scrolling text behavior, and more.

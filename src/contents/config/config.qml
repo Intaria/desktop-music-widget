@@ -12,9 +12,4 @@ ConfigModel {
         icon: "preferences-system-windows-effect-screenedge"
         source: "config/Compact.qml"
     }
-    ConfigCategory {
-        name: i18n("Full View")
-        icon: "preferences-system-windows-effect-slidingpopups"
-        source: "config/Full.qml"
-    }
 }
