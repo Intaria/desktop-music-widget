@@ -28,6 +28,9 @@ Item {
     readonly property int iconSize: Math.round(widgetThickness * plasmoid.configuration.panelIconSizeRatio)
     readonly property int lengthMargin: Math.round((widgetThickness - Math.max(controlsSize, iconSize))) / 2
     readonly property int controlsSpacing: spaceBetweenControlsInPanel ? Kirigami.Units.smallSpacing : 0
+    // внутренний отступ transport-кнопки (кнопка шире глифа): крайний глиф
+    // выравнивается по заголовку, а не по краю кнопки
+    readonly property int transportInset: Math.round((controlsSize - Math.round(controlsSize * 0.7)) / 2)
 
     readonly property real songProgress: player.songLength > 0 ? Math.max(0, Math.min(1, player.songPosition / player.songLength)) : 0
 
@@ -244,6 +247,8 @@ Item {
             rowSpacing: compact.controlsSpacing
 
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+            Layout.rightMargin: horizontal ? -compact.transportInset : 0
+            Layout.bottomMargin: horizontal ? 0 : -compact.transportInset
 
             IconButton {
                 visible: plasmoid.configuration.skipBackwardControlInPanel
